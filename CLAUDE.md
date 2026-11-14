@@ -33,7 +33,7 @@ A personal fork of [vinceliuice/MacTahoe-gtk-theme](https://github.com/vinceliui
 - **`tahoe-menubar@mactahoe` extension** (`other/tahoe-menubar/`), installed by `install.sh`:
   - It samples the wallpaper strip behind the bar and sets the content class. Dark content is used when the strip's luminance is above 0.179, the WCAG point where black and white text have equal contrast.
   - It tints AppIndicator tray icons as macOS-style templates: saturation 1 and brightness ±1.
-  - It swaps filled tray glyphs for line icons (`TRAY_ICON_REPLACEMENTS`, matched by id prefix because Dropbox's id carries its PID). The WhatsApp glyph is bundled in `icons/`.
+  - It swaps filled tray glyphs for line icons (`TRAY_ICON_REPLACEMENTS`, matched by id prefix because Dropbox's id carries its PID). The WhatsApp and TeamViewer glyphs are bundled in `icons/`, since no icon theme ships line versions of them.
   - It works around an appindicators bug: pixmap-only items (CopyQ) keep their old `St.ImageContent` under a custom `gicon`, so the extension clears `content` on `notify::gicon`.
   - It replaces the Activities button with an Apple menu and adds the focused app's name in bold (`appleMenu.js`). The Apple button is named `panelActivities`, so it inherits the theme's logo in every content and overview variant. Power actions go through GNOME's `SystemActions`, which shows the confirmation dialogs and honours lockdown. App menus (File, Edit…) are not possible: see the global menu note below.
   - It hides the brightness OSD while quick settings is open: GNOME 50's `brightnessManager._showOSD` fires for every change, the slider included, and macOS shows no HUD for Control Center changes. Keys still show it.

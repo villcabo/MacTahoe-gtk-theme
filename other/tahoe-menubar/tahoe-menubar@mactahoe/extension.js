@@ -51,6 +51,9 @@ const TRAY_ICON_REPLACEMENTS = [
     {idPrefix: 'chrome_status_icon', iconName: 'google-chrome-symbolic'},
     // KeePassXC's "monochrome" icon is a filled disc with a key cut out.
     {idPrefix: 'KeePassXC', iconName: 'password-manager-symbolic'},
+    // TeamViewer draws its colour logo, which tints to a solid square; no
+    // icon theme ships its line glyph, so it is bundled like WhatsApp's.
+    {idPrefix: 'TeamViewer', iconFile: 'icons/teamviewer-symbolic.svg'},
 ];
 
 // macOS shows volume and brightness changes as a pill under the menu bar's

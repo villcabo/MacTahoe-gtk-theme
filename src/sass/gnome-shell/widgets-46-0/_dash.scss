@@ -3,7 +3,7 @@ $dash_background_color: rgba(white, 0.12);
 
 $dash_placeholder_size: 32px;
 $dash_padding: $base_padding * 2;
-$dash_edge_offset: $base_margin * 3;
+$dash_edge_offset: 1px; // macOS Tahoe's dock sits almost on the screen edge
 $dash_border_radius: 20px + $dash_padding;
 $dash_spacing: $base_margin * 0.5;
 

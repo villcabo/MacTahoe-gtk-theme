@@ -95,5 +95,5 @@ $dash_spacing: $base_margin * 0.5;
 
 // OSD Tooltip
 .dash-label {
-  -y-offset: $base_margin * 2; // distance from the dash edge
+  -y-offset: 8px; // distance from the dash edge
 }

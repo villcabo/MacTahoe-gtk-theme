@@ -10,13 +10,14 @@ $dash_placeholder_size: 32px;
 }
 
 // OSD Tooltip
+// A glass capsule, like the dock labels of macOS Tahoe.
 .dash-label {
-  color: $light_alt_fg_color;
-  background-color: rgba(black, 0.75);
-  border-radius: $bt_radius;
-  padding: $base_padding $base_padding * 2;
+  color: rgba(white, 0.92);
+  background-color: rgba(40, 40, 40, 0.72);
+  border-radius: $circular_radius;
+  padding: 5px 12px;
   margin: $base_padding;
-  box-shadow: none !important;
+  box-shadow: inset 0 0 0 1px rgba(white, 0.14) !important;
   border: none !important;
   text-align: center;
   -y-offset: $base_margin * 2; // distance from the dash edge

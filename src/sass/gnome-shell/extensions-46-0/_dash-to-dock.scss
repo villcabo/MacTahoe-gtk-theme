@@ -148,7 +148,14 @@
 
     .show-apps,
     .overview-tile {
-      &:hover .overview-icon,
+      // macOS shows only the label on hover, never a tile behind the icon.
+      // Blur my Shell paints its own hover tile from an extension stylesheet,
+      // which outranks the theme even with !important: its overview
+      // style-components must be 0 (see other/gnome-desktop/dconf/blur-my-shell.ini).
+      &:hover .overview-icon {
+        background-color: transparent !important;
+      }
+
       &:focus .overview-icon {
         background-color: if($trans == 'false', $panel_divider, $light_divider_color);
       }

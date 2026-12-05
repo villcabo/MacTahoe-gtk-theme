@@ -230,9 +230,14 @@ $menubar_light_active: rgba(white, 0.28);
       border-radius: $bt_radius;
     }
 
+    // Set on the label, not inherited from the button: Ubuntu's Yaru, loaded
+    // underneath, gives .panel-button both `bold` and `normal !important`, so
+    // the clock and battery text came out Bold or Regular depending on how the
+    // session loaded. SemiBold stays legible on a 96 dpi monitor.
     StLabel {
       padding: 0;
       margin: 0;
+      font-weight: 600;
     }
 
     .popup-menu-arrow {
@@ -495,6 +500,7 @@ $menubar_light_active: rgba(white, 0.28);
   }
 
   Gjs_ui_panel_AppMenuButton.panel-button,
+  Gjs_ui_panel_AppMenuButton.panel-button StLabel,
   // .menubar-button, // For Fildem global menu
   .desktop-name-label {
     // For Unite

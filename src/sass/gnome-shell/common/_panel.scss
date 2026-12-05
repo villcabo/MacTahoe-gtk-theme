@@ -11,6 +11,19 @@ $panel_height: $menuitem_size;
   $panel_height: $menuitem_size + 4px;
 }
 
+// The hover pill is painted inside the button's transparent border, but GNOME
+// measures -natural-hpadding from the button's outer edge, so a side border
+// eats the padding. Status items keep the 6px border on top and bottom (pill
+// height) and only this much on the sides (gap between adjacent pills).
+$panel_pill_side: 2px;
+
+@mixin panel-pill-sides {
+  @if $panel_style =='default' {
+    border-left-width: $panel_pill_side !important;
+    border-right-width: $panel_pill_side !important;
+  }
+}
+
 // A transparent menu bar has no surface of its own, so legibility comes from
 // picking dark or light content against whatever wallpaper sits behind it.
 // The tahoe-menubar extension sets .menubar-dark-content or
@@ -298,9 +311,13 @@ $menubar_light_active: rgba(white, 0.28);
         background-color: transparent;
         // macOS keeps the clock as close to its neighbours as any other
         // menu bar item; 16px here left a ~50px hole after quick settings.
-        padding: 0 6px !important;
+        padding: 0 8px !important;
         margin: 0 !important;
         border: $container_padding solid transparent !important;
+        // The pill lives on .clock, so its sides follow $panel_pill_side here
+        // (8px of air around the text, like the other pills' 6px around icons).
+        border-left-width: $panel_pill_side !important;
+        border-right-width: $panel_pill_side !important;
 
         @if $panel_style =='default' and $trans =='false' {
           box-shadow: inset 0 0 0 1000px $panel_bg;
@@ -443,17 +460,38 @@ $menubar_light_active: rgba(white, 0.28);
     }
   }
 
-  // Even spacing across the right side, like macOS: quick-settings icons
-  // ~15px apart (as the tray icons), the clock ~20px after them and ~13px
-  // from the screen edge. The clock's own pill padding provides its margin.
+  // Even spacing across the right side, like macOS. Every status pill leaves
+  // 6px between its edge and the content: hpadding = $panel_pill_side + 6px
+  // where the content has no padding of its own.
   Gjs_ui_panel_QuickSettings.panel-button {
-    -natural-hpadding: 6px !important;
-    -minimum-hpadding: 6px !important;
+    // the first icon brings its own 4px padding; the battery label gets 4px
+    // so the right side matches it
+    -natural-hpadding: 4px !important;
+    -minimum-hpadding: 4px !important;
+    @include panel-pill-sides;
+
+    .power-status StLabel {
+      padding: 0 4px 0 0 !important;
+    }
   }
 
+  // The clock's pill is on .clock (see above); this keeps it 6px from the
+  // screen edge and 8px from the quick-settings pill.
   Gjs_ui_dateMenu_DateMenuButton.panel-button {
-    -natural-hpadding: 0 !important;
-    -minimum-hpadding: 0 !important;
+    -natural-hpadding: 4px !important;
+    -minimum-hpadding: 4px !important;
+  }
+
+  // system-monitor@villcabo.github.io: each section already pads its
+  // content by 6px, so the sections box only needs to clear the side border.
+  // Not the button's hpadding: the extension's stylesheet sets it to 0 and,
+  // loaded after the theme, wins even over !important.
+  .panel-button.system-monitor-indicator {
+    @include panel-pill-sides;
+
+    .system-monitor-stat-sections {
+      padding: 0 $panel_pill_side;
+    }
   }
 
   Gjs_ui_panel_AppMenuButton.panel-button,
@@ -472,13 +510,14 @@ $menubar_light_active: rgba(white, 0.28);
 
   // Ubuntu's appindicators fork. GNOME caps each side of the bar at half its
   // width (Panel.vfunc_allocate), even with an empty centre, so at 52px per
-  // tray icon eight of them pushed the clock off the screen. 30px matches the
+  // tray icon eight of them pushed the clock off the screen. 32px matches the
   // tight spacing of macOS menu bar extras. Only applies with the extension's
   // compact-mode-enabled off: compact mode sets an inline 10px hpadding that
   // beats any theme rule (see other/gnome-desktop/dconf/appindicator.ini).
   Gjs_ubuntu-appindicators_ubuntu_com_indicatorStatusIcon_IndicatorStatusIcon.panel-button {
-    -natural-hpadding: 7px !important;
-    -minimum-hpadding: 7px !important;
+    -natural-hpadding: $panel_pill_side + 6px !important;
+    -minimum-hpadding: $panel_pill_side + 6px !important;
+    @include panel-pill-sides;
   }
 
   Gjs_appindicatorsupport_rgcjonas_gmail_com_indicatorStatusIcon_IndicatorStatusIcon.panel-button,
